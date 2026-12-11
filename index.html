@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argentinos Juniors — últimos 5 años</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Argentinos Juniors</h1>
+    <p class="sub">últimos 5 años · local y visitante</p>
+  </div>
+  <button id="themeBtn" aria-label="Cambiar tema">☀</button>
+</header>
+<main>
+  <section id="resumen" aria-label="Resumen"></section>
+  <section class="filtros" aria-label="Filtros">
+    <div class="grupo" id="fCondicion">
+      <button data-v="todos" class="activo">Todos</button>
+      <button data-v="home">Local</button>
+      <button data-v="away">Visitante</button>
+    </div>
+    <div class="grupo" id="fAnio"></div>
+    <div class="grupo" id="fTorneo">
+      <button data-v="todos" class="activo">Todos los torneos</button>
+      <button data-v="arg.1">Liga Profesional</button>
+      <button data-v="arg.copa">Copa Argentina</button>
+    </div>
+  </section>
+  <section id="proximos" aria-label="Próximos partidos"></section>
+  <section id="stats" aria-label="Estadísticas"></section>
+  <section>
+    <h2 id="listaTitulo">Partidos</h2>
+    <div id="lista"></div>
+    <p id="vacio" hidden>_ _ sin partidos con ese filtro _ _</p>
+  </section>
+  <p class="fuente" id="fuente"></p>
+</main>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

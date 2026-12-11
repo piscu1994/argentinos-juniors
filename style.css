@@ -1,0 +1,49 @@
+:root{color-scheme:dark;--bg:#000;--text:#fff;--text2:#9aa0a6;--line:#262626;--accent:#ff4612;--red:#EB2D31}
+[data-theme="light"]{color-scheme:light;--bg:#bcc1c9;--text:#000;--text2:#3d434b;--line:#9ca3ae}
+*{box-sizing:border-box;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Power Grotesk","Die Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+body{font-weight:300;font-size:20px;line-height:1.35;letter-spacing:.01em}
+header{background:var(--accent);color:#000;display:flex;justify-content:space-between;align-items:flex-start;padding:20px 24px;position:sticky;top:0;z-index:10}
+header h1{font-weight:200;font-size:34px;line-height:1;margin:0;text-transform:lowercase}
+header .sub{margin:6px 0 0;font-size:20px}
+#themeBtn{background:none;border:0;font-size:28px;cursor:pointer;color:#000;min-width:44px;min-height:44px}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 64px}
+h2{font-weight:200;font-size:30px;margin:40px 0 16px;text-transform:lowercase}
+p{font-size:20px}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:8px 0 24px}
+.tarjeta{border-top:1px solid var(--line);padding-top:12px}
+.tarjeta .n{font-weight:200;font-size:44px;line-height:1}
+.tarjeta .l{color:var(--text2);font-size:20px}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.grupo{display:flex;flex-wrap:wrap;gap:8px}
+.grupo button{background:none;color:var(--text);border:1px solid var(--line);padding:10px 16px;min-height:44px;font-size:20px;cursor:pointer;font-family:inherit}
+.grupo button.activo{background:var(--accent);color:#000;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:20px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--text2);font-weight:300}
+.res{font-weight:200;font-size:24px}
+.g{color:#4caf7d}.e{color:var(--text2)}.p{color:var(--red)}
+.goleador{color:var(--text2);font-size:20px}
+.fuente{color:var(--text2);margin-top:48px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:640px){header h1{font-size:28px}td,th{padding:8px 4px}}
+/* r1: 240x282, pantalla completa, scroll solo en main */
+html,body{width:100vw;height:100vh;overflow:hidden}
+body{display:flex;flex-direction:column}
+header{flex:0 0 auto;padding:10px 12px}
+header h1{font-size:22px}
+header .sub{font-size:14px;margin:2px 0 0}
+#themeBtn{font-size:20px;min-width:44px;min-height:44px}
+main{flex:1 1 auto;overflow-y:auto;padding:12px 10px 32px;max-width:none;width:100%}
+h2{font-size:18px;margin:18px 0 8px}
+p{font-size:14px}
+.tarjetas{grid-template-columns:repeat(2,1fr);gap:10px}
+.tarjeta .n{font-size:26px}
+.tarjeta .l{font-size:13px}
+.filtros{gap:8px;margin:10px 0}
+.grupo button{padding:6px 10px;min-height:44px;font-size:14px}
+table{font-size:13px}
+th,td{padding:5px 3px}
+.res{font-size:15px}
+.goleador{font-size:12px}
+.fuente{font-size:12px;margin-top:24px}
