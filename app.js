@@ -57,7 +57,7 @@ function renderProximos(){
   PROXIMOS.forEach(function(m){
     html += "<tr><td>" + fmtFecha(m.date) + "</td><td>" + m.opponent + "</td><td>" +
       (m.homeAway === "home" ? "local" : "visitante") + "</td><td class='goleador'>" +
-      (m.league === "arg.copa" ? "Copa Argentina" : "Liga Profesional") + (m.venue ? " · " + m.venue : "") +
+      (m.league === "arg.copa" ? "Copa Argentina" : m.league === "conmebol.libertadores" ? "Copa Libertadores" : m.league === "conmebol.sudamericana" ? "Copa Sudamericana" : "Liga Profesional") + (m.venue ? " · " + m.venue : "") +
       "</td></tr>";
   });
   html += "</tbody></table><p class='fuente'>Fixture en vivo de ESPN al abrir la app; estos partidos todavía no se jugaron.</p>";
@@ -119,7 +119,7 @@ function render(){
 
   if (MATCHES.length){
     document.getElementById("fuente").textContent =
-      "fuente: ESPN (API pública) — Liga Profesional y Copa Argentina. " +
+      "fuente: ESPN (API pública) — Liga Profesional, Copa Argentina, Copa Libertadores y Copa Sudamericana. " +
       MATCHES.length + " partidos del " + fmtFecha(MATCHES[0].date) + " al " + fmtFecha(MATCHES[MATCHES.length-1].date) + ". " +
       "En 3 partidos de Copa Argentina ESPN no trae el detalle de goleadores; ahí la app lo indica y esos goles no cuentan para el máximo goleador. " +
       "Los goles en contra (jugador rival que convierte en contra de Argentinos) no cuentan como gol de un jugador de Argentinos. " + (window.__ACTUALIZACION || "");
@@ -161,7 +161,8 @@ render();
 
 // --- Actualización en vivo desde ESPN (API pública, CORS abierto verificado) ---
 // Al abrir la app consulta el fixture del año en curso y el siguiente
-// (Liga Profesional arg.1 y Copa Argentina arg.copa, equipo id 3) y suma
+// (Liga Profesional arg.1, Copa Argentina arg.copa, Copa Libertadores
+// conmebol.libertadores y Copa Sudamericana conmebol.sudamericana, equipo id 3) y suma
 // SOLO los partidos ya terminados que no estén en data.js histórico.
 // Los históricos conservan goleadores/tarjetas; los nuevos en vivo entran
 // sin ese detalle (el schedule de ESPN no lo trae) y la app lo indica.
@@ -206,7 +207,7 @@ function fusionarLive(eventos, league){
 }
 (function actualizarEnVivo(){
   var anio = new Date().getFullYear();
-  var ligas = ["arg.1", "arg.copa"];
+  var ligas = ["arg.1", "arg.copa", "conmebol.libertadores", "conmebol.sudamericana"];
   var temporadas = [anio, anio + 1];
   var pedidos = [];
   ligas.forEach(function(lg){
